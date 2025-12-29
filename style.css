@@ -1,0 +1,76 @@
+:root {
+    --brand-gold: #FFD700;
+    --brand-dark: #030308;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: none;
+    /* Hide default for custom cursor */
+}
+
+/* Custom Cursor */
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--brand-gold);
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+body:hover .cursor-outline {
+    width: 40px;
+    height: 40px;
+}
+
+/* Interactive elements hover state for cursor */
+a:hover~.cursor-outline,
+button:hover~.cursor-outline {
+    transform: scale(1.5);
+    background-color: rgba(255, 215, 0, 0.1);
+    border-color: transparent;
+}
+
+/* SVG Animation for Loader */
+.shield-path {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+}
+
+/* Smooth Scrolling Wrapper */
+html.lenis {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
